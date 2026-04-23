@@ -1,0 +1,192 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 页面主体样式 */
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 游戏容器 */
+.game-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 700px;
+}
+
+/* 游戏标题 */
+.game-title {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 游戏状态区域 */
+.game-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+/* 当前玩家指示器 */
+.current-player {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+#player-indicator {
+    color: #e74c3c;
+    transition: color 0.3s ease;
+}
+
+/* 游戏控制按钮区域 */
+.game-controls {
+    display: flex;
+    gap: 10px;
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #3498db;
+    color: white;
+}
+
+.btn:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: #e74c3c;
+    font-size: 1.1rem;
+    padding: 12px 25px;
+}
+
+.btn-primary:hover {
+    background: #c0392b;
+}
+
+/* 棋盘容器 */
+.board-container {
+    display: inline-block;
+    border: 3px solid #8b4513;
+    border-radius: 10px;
+    background: #deb887;
+    padding: 20px;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 游戏棋盘画布 */
+#game-board {
+    cursor: crosshair;
+    border-radius: 5px;
+    background: linear-gradient(45deg, #f4a460 25%, transparent 25%, transparent 75%, #f4a460 75%, #f4a460),
+                linear-gradient(45deg, #f4a460 25%, transparent 25%, transparent 75%, #f4a460 75%, #f4a460);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+}
+
+#game-board:hover {
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+/* 游戏结果弹窗 */
+.game-result {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: opacity 0.3s ease;
+}
+
+.game-result.hidden {
+    display: none;
+}
+
+/* 结果内容容器 */
+.result-content {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* 胜利者文本 */
+#winner-text {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    .game-title {
+        font-size: 2rem;
+    }
+    
+    .game-status {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    #game-board {
+        width: 400px;
+        height: 400px;
+    }
+    
+    .board-container {
+        padding: 15px;
+    }
+}
